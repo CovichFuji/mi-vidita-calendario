@@ -1,0 +1,393 @@
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendario de mi vidita</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  /* Concepto: jardin de medianoche. Cada dia es una ventana en arco que florece al abrirse. */
+  :root{
+    --noche:#12052e;          /* violeta casi negro */
+    --amatista:#4a1fa8;       /* violeta profundo */
+    --orquidea:#b77bff;       /* violeta luminoso */
+    --petalo:#ff9fe0;         /* rosa petalo */
+    --oro:#ffe3a3;            /* oro palido */
+    --texto:#fbf1ff;
+    --vidrio:rgba(255,255,255,.08);
+    --linea:rgba(255,222,255,.28);
+    --display:"Pinyon Script","Brush Script MT",cursive;
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --caps:"Cinzel",Georgia,serif;
+    --patron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e0b3ff' stroke-opacity='.17' stroke-width='1'%3E%3Ccircle cx='60' cy='60' r='3.5'/%3E%3Cg id='p'%3E%3Cellipse cx='60' cy='45' rx='5' ry='11'/%3E%3C/g%3E%3Cuse href='%23p' transform='rotate(60 60 60)'/%3E%3Cuse href='%23p' transform='rotate(120 60 60)'/%3E%3Cuse href='%23p' transform='rotate(180 60 60)'/%3E%3Cuse href='%23p' transform='rotate(240 60 60)'/%3E%3Cuse href='%23p' transform='rotate(300 60 60)'/%3E%3Cpath d='M0 0l8 8M120 0l-8 8M0 120l8-8M120 120l-8-8'/%3E%3Cpath d='M60 0l5 5-5 5-5-5zM60 120l5-5-5-5-5 5zM0 60l5-5 5 5-5 5zM120 60l-5-5-5 5 5 5z'/%3E%3C/g%3E%3C/svg%3E");
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--serif);font-size:18px;color:var(--texto);
+    background:
+      radial-gradient(900px 600px at 15% 8%,#7a3bd855,transparent 65%),
+      radial-gradient(900px 700px at 90% 30%,#c9429c40,transparent 65%),
+      radial-gradient(1000px 800px at 50% 110%,#5d2bc766,transparent 60%),
+      var(--noche);
+    background-attachment:fixed;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+    padding-block:34px 56px;overflow-x:hidden;min-height:100vh;
+  }
+  body::before{ /* patron de flores muy suave sobre todo el fondo */
+    content:"";position:fixed;inset:0;background-image:var(--patron);opacity:.9;pointer-events:none;z-index:0;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 85%);mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 85%);
+  }
+  #cielo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  .wrap{position:relative;z-index:2;max-width:1000px;margin:0 auto}
+
+  /* ---------- Encabezado ---------- */
+  header{position:relative;text-align:center;padding:78px 0 6px}
+  .florG{position:absolute;width:clamp(84px,14vw,150px);height:clamp(84px,14vw,150px);top:-20px;opacity:.95;
+     filter:drop-shadow(0 0 22px #ff8bdc88);animation:gira 60s linear infinite}
+  .florG.izq{left:6%}.florG.der{right:6%;animation-direction:reverse}
+  h1,.firma,.para{position:relative;z-index:2}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .para{font-family:var(--caps);letter-spacing:.42em;text-transform:uppercase;font-size:.78rem;color:var(--oro);
+     animation:sube .9s both}
+  h1{font-family:var(--display);font-weight:400;line-height:1.02;margin:8px 0 6px;
+     font-size:clamp(3rem,13vw,6.6rem);padding:6px 10px;
+     background:linear-gradient(100deg,#fff3c4,#ffb0e8 30%,#c9a0ff 55%,#ffe7a8 80%,#ffb0e8);
+     background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+     filter:drop-shadow(0 0 24px #c07dff99);animation:brillo 9s ease-in-out infinite,sube 1.1s .15s both}
+  @keyframes brillo{50%{background-position:100% 0}}
+  .firma{font-style:italic;font-size:clamp(1.1rem,3.2vw,1.45rem);color:#ffd2f1;animation:sube 1.1s .35s both}
+  .adorno{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto 0;max-width:420px;animation:sube 1.1s .5s both}
+  .adorno i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
+  .adorno svg{width:30px;height:30px;flex:none}
+  @keyframes sube{from{opacity:0;transform:translateY(16px)}}
+
+  /* ---------- Cuenta regresiva ---------- */
+  .estado{margin:26px auto 0;max-width:560px;padding:18px 22px 20px;border-radius:26px;text-align:center;
+     background:linear-gradient(160deg,#ffffff1c,#ffffff08);border:1px solid var(--linea);
+     box-shadow:0 0 40px #b77bff30 inset,0 14px 40px #0006;backdrop-filter:blur(6px);animation:sube 1.1s .65s both}
+  .estado .lema{font-family:var(--caps);font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--oro)}
+  .reloj{display:flex;justify-content:center;gap:clamp(8px,3vw,18px);margin-top:12px;font-variant-numeric:tabular-nums}
+  .reloj div{min-width:64px}
+  .reloj b{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(2rem,9vw,2.9rem);line-height:1;
+     background:linear-gradient(180deg,#fff,#ffc4ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .reloj small{font-family:var(--caps);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#e7c9ff}
+  .estado .nota{margin-top:10px;font-style:italic;color:#ffd9f4}
+  .barra{height:7px;border-radius:9px;background:#ffffff1c;margin-top:14px;overflow:hidden}
+  .barra span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--orquidea),var(--petalo),var(--oro));
+     box-shadow:0 0 14px var(--petalo);transition:width 1.2s}
+
+  /* ---------- Puertas ---------- */
+  .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:22px 16px;margin-top:40px}
+  .puerta{
+    position:relative;aspect-ratio:3/4.15;padding:0;font:inherit;color:inherit;cursor:pointer;overflow:hidden;
+    border-radius:999px 999px 16px 16px;border:2px solid var(--linea);
+    background:radial-gradient(120% 90% at 50% 25%,#7a3fd155,#1c0a4a99 70%);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 28px #0006,0 0 0 4px #b77bff14;
+    transition:transform .35s cubic-bezier(.2,.9,.3,1.3),box-shadow .35s;
+    animation:aparece .8s both;animation-delay:calc(var(--i)*55ms + .7s)
+  }
+  @keyframes aparece{from{opacity:0;transform:translateY(24px) scale(.9)}}
+  .puerta:hover{transform:translateY(-6px) scale(1.03)}
+  .puerta:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+  .puerta .bud{position:absolute;width:86%;left:7%;top:12%;opacity:.28;filter:saturate(.6) blur(.4px)}
+  .puerta .n{position:relative;font-family:var(--serif);font-style:italic;font-weight:600;font-size:2.7rem;
+     background:linear-gradient(180deg,#fff7d6,#ffbbea);-webkit-background-clip:text;background-clip:text;color:transparent;
+     filter:drop-shadow(0 0 10px #d58cff)}
+  .puerta .cand{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:.9rem;opacity:.65}
+  .puerta.cerrada{border-color:#ffffff22}
+  .puerta.cerrada:hover{animation:none}
+  .puerta.abierta{border-color:var(--oro);box-shadow:0 12px 34px #0008,0 0 0 4px #ffe3a322,0 0 24px #ff9fe033}
+  .puerta.abierta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+  .puerta.abierta:hover img{transform:scale(1.08)}
+  .puerta.abierta::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#12052eb8,transparent 38%)}
+  .puerta.abierta .n{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:2;font-size:1.5rem;-webkit-text-fill-color:initial;
+     background:none;color:var(--oro);filter:none;text-shadow:0 2px 8px #000}
+  .puerta.hoy{animation:aparece .8s both,latido 2.4s 1.8s ease-in-out infinite;border-color:#fff2c0}
+  @keyframes latido{0%,100%{box-shadow:0 12px 34px #0008,0 0 0 4px #ffe3a333,0 0 24px #ff9fe055}
+     50%{box-shadow:0 12px 34px #0008,0 0 0 9px #ffe3a322,0 0 56px #ff9fe0cc}}
+  .puerta.hoy .cinta{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:3;font-family:var(--caps);
+     font-size:.6rem;letter-spacing:.25em;padding:3px 10px;border-radius:99px;color:#2a0d63;background:linear-gradient(90deg,#ffe3a3,#ffb6e9)}
+  .sacude{animation:sacude .5s!important}
+  @keyframes sacude{20%{transform:translateX(-8px) rotate(-1deg)}40%{transform:translateX(8px) rotate(1deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+  /* ---------- Ventana de la foto ---------- */
+  #velo{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
+     padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
+     background:radial-gradient(800px 600px at 50% 40%,#5a22b8cc,#0c0220ee);backdrop-filter:blur(10px)}
+  #velo.on{display:flex;animation:entra .4s}
+  @keyframes entra{from{opacity:0}}
+  .tarjeta{position:relative;width:min(470px,100%);max-height:100%;overflow:auto;text-align:center;padding:26px 18px 24px;border-radius:30px;
+     background:linear-gradient(170deg,#4d22a8f2,#1e0a4ff5);border:1px solid var(--linea);
+     box-shadow:0 30px 90px #000a,0 0 70px #b77bff45;animation:florece .6s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes florece{from{opacity:0;transform:translateY(30px) scale(.88)}}
+  .tarjeta::before{content:"";position:absolute;inset:0;border-radius:30px;background-image:var(--patron);opacity:.7;pointer-events:none}
+  .tarjeta>*{position:relative}
+  .esquina{position:absolute!important;width:84px;height:84px;opacity:.95;filter:drop-shadow(0 0 12px #ff8bdc99);pointer-events:none}
+  .esquina.a{top:-26px;left:-26px}.esquina.b{top:-26px;right:-26px;animation:gira 40s linear infinite}
+  .esquina.c{bottom:-26px;left:-26px;animation:gira 50s linear infinite reverse}.esquina.d{bottom:-26px;right:-26px;animation:gira 45s linear infinite}
+  .esquina.a{animation:gira 55s linear infinite}
+  .arco{position:relative;margin:0 auto;width:min(340px,100%);height:min(54vh,470px);overflow:hidden;
+     border-radius:150px 150px 22px 22px;border:3px solid var(--oro);background:#0007;
+     box-shadow:0 0 0 6px #ffe3a322,0 0 40px #ff9fe055}
+  .arco .fondo{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(22px) brightness(.65)}
+  .arco .foto{position:relative;width:100%;height:100%;object-fit:contain}
+  .etq{margin-top:22px;font-family:var(--caps);font-size:.76rem;letter-spacing:.34em;text-transform:uppercase;color:var(--oro)}
+  .frase{margin:10px auto 0;max-width:30ch;font-family:var(--serif);font-style:italic;font-weight:600;line-height:1.3;
+     font-size:clamp(1.55rem,6.2vw,2.15rem);
+     background:linear-gradient(100deg,#fff2c0,#ffb3e8 40%,#d3a8ff 70%,#ffe6a8);background-size:220% 100%;
+     -webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 7s ease-in-out infinite;
+     filter:drop-shadow(0 0 14px #c07dff77);text-wrap:balance}
+  .frase:empty{display:none}
+  .nav{display:flex;gap:10px;margin-top:20px}
+  .nav button{flex:1;padding:11px 8px;border-radius:99px;border:1px solid var(--linea);background:#ffffff14;color:var(--texto);
+     font-family:var(--caps);font-size:.72rem;letter-spacing:.14em;cursor:pointer;transition:background .2s}
+  .nav button:hover:not(:disabled){background:#ffffff2c}
+  .nav button:disabled{opacity:.28;cursor:default}
+  .cerrar{position:absolute!important;top:12px;right:14px;z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);
+     background:#12052e99;color:#fff;font-size:1.1rem;cursor:pointer}
+  button:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+
+  #aviso{position:fixed;left:50%;bottom:max(26px,env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);z-index:30;
+     background:linear-gradient(90deg,#fff3c4,#ffc6ee);color:#3a1380;padding:13px 22px;border-radius:99px;opacity:0;pointer-events:none;
+     transition:.4s;max-width:90vw;text-align:center;font-style:italic;font-weight:700;box-shadow:0 10px 30px #0008}
+  #aviso.on{opacity:1;transform:translate(-50%,0)}
+  footer{text-align:center;margin-top:46px;font-style:italic;color:#e6c8ff;opacity:.9}
+  footer .adorno{margin-bottom:16px}
+  @media (max-width:640px){header{padding-top:70px}.florG{width:78px;height:78px;top:-12px}.florG.izq{left:4%}.florG.der{right:4%}}
+  @media (max-width:520px){.grilla{gap:18px 12px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.puerta .n{font-size:2.2rem}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="pet" cx="50%" cy="22%" r="80%"><stop offset="0" stop-color="#ffe0f8"/><stop offset=".55" stop-color="#d98bff"/><stop offset="1" stop-color="#7c3be0"/></radialGradient>
+    <radialGradient id="pet2" cx="50%" cy="25%" r="80%"><stop offset="0" stop-color="#fff2fc"/><stop offset=".6" stop-color="#ffa6e6"/><stop offset="1" stop-color="#c25cd6"/></radialGradient>
+    <radialGradient id="cen" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff8d0"/><stop offset="1" stop-color="#ffbe5c"/></radialGradient>
+    <symbol id="flor" viewBox="-50 -50 100 100">
+      <g fill="url(#pet)" stroke="#ffffff55" stroke-width=".6">
+        <ellipse cx="0" cy="-30" rx="10" ry="19"/><ellipse cx="0" cy="-30" rx="10" ry="19" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-30" rx="10" ry="19" transform="rotate(90)"/><ellipse cx="0" cy="-30" rx="10" ry="19" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-30" rx="10" ry="19" transform="rotate(180)"/><ellipse cx="0" cy="-30" rx="10" ry="19" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-30" rx="10" ry="19" transform="rotate(270)"/><ellipse cx="0" cy="-30" rx="10" ry="19" transform="rotate(315)"/>
+      </g>
+      <g fill="url(#pet2)" stroke="#ffffff66" stroke-width=".6">
+        <ellipse cx="0" cy="-19" rx="7" ry="14" transform="rotate(22.5)"/><ellipse cx="0" cy="-19" rx="7" ry="14" transform="rotate(67.5)"/>
+        <ellipse cx="0" cy="-19" rx="7" ry="14" transform="rotate(112.5)"/><ellipse cx="0" cy="-19" rx="7" ry="14" transform="rotate(157.5)"/>
+        <ellipse cx="0" cy="-19" rx="7" ry="14" transform="rotate(202.5)"/><ellipse cx="0" cy="-19" rx="7" ry="14" transform="rotate(247.5)"/>
+        <ellipse cx="0" cy="-19" rx="7" ry="14" transform="rotate(292.5)"/><ellipse cx="0" cy="-19" rx="7" ry="14" transform="rotate(337.5)"/>
+      </g>
+      <circle r="8" fill="url(#cen)"/><g fill="#d8873a"><circle cx="-3" cy="-2" r="1"/><circle cx="3" cy="-3" r="1"/><circle cx="1" cy="3" r="1"/><circle cx="-3" cy="3" r="1"/></g>
+    </symbol>
+    <symbol id="corazon" viewBox="0 0 24 24"><path fill="url(#pet2)" d="M12 21s-8-5.4-8-11.2C4 6.6 6.3 5 8.5 5c1.5 0 2.8.8 3.5 2 .7-1.2 2-2 3.5-2C17.7 5 20 6.6 20 9.8 20 15.6 12 21 12 21z"/></symbol>
+  </defs>
+</svg>
+
+<canvas id="cielo"></canvas>
+
+<div class="wrap">
+  <header>
+    <svg class="florG izq" aria-hidden="true"><use href="#flor"/></svg>
+    <svg class="florG der" aria-hidden="true"><use href="#flor"/></svg>
+    <div class="para">Para Mili</div>
+    <h1>Calendario de mi vidita</h1>
+    <div class="firma">con todo mi amor, Fede</div>
+    <div class="adorno"><i></i><svg aria-hidden="true"><use href="#corazon"/></svg><i></i></div>
+    <div class="estado" id="estado" aria-live="polite"></div>
+  </header>
+
+  <section class="grilla" id="grilla" aria-label="Los 24 d&#237;as del calendario"></section>
+
+  <footer>
+    <div class="adorno"><i></i><svg aria-hidden="true"><use href="#flor"/></svg><i></i></div>
+    Veinticuatro d&#237;as, veinticuatro flores, una sola persona.
+  </footer>
+</div>
+
+<div id="velo" role="dialog" aria-modal="true" aria-label="Sorpresa del d&#237;a">
+  <div class="tarjeta">
+    <svg class="esquina a" aria-hidden="true"><use href="#flor"/></svg><svg class="esquina b" aria-hidden="true"><use href="#flor"/></svg>
+    <svg class="esquina c" aria-hidden="true"><use href="#flor"/></svg><svg class="esquina d" aria-hidden="true"><use href="#flor"/></svg>
+    <button class="cerrar" id="cerrar" aria-label="Cerrar">&#10005;</button>
+    <div class="arco"><img class="fondo" id="fondo" alt=""><img class="foto" id="foto" alt="Foto del d&#237;a"></div>
+    <div class="etq" id="etq"></div>
+    <p class="frase" id="frase"></p>
+    <div class="nav"><button id="ant">&#8592; Anterior</button><button id="sig">Siguiente &#8594;</button></div>
+  </div>
+</div>
+<div id="aviso" role="status"></div>
+
+<script>
+(function(){
+  // Una frase por d\u00eda (d\u00eda 1 = 1 de diciembre de 2026). Reemplazar cada texto por la frase real.
+  var FRASES = [
+    "Frase del d\u00eda 1","Frase del d\u00eda 2","Frase del d\u00eda 3","Frase del d\u00eda 4","Frase del d\u00eda 5","Frase del d\u00eda 6",
+    "Frase del d\u00eda 7","Frase del d\u00eda 8","Frase del d\u00eda 9","Frase del d\u00eda 10","Frase del d\u00eda 11","Frase del d\u00eda 12",
+    "Frase del d\u00eda 13","Frase del d\u00eda 14","Frase del d\u00eda 15","Frase del d\u00eda 16","Frase del d\u00eda 17","Frase del d\u00eda 18",
+    "Frase del d\u00eda 19","Frase del d\u00eda 20","Frase del d\u00eda 21","Frase del d\u00eda 22","Frase del d\u00eda 23","Frase del d\u00eda 24"
+  ];
+  var TOTAL = 24, ANIO = 2026, MES = 11; // diciembre
+
+  // Fecha real del dispositivo. Para probar en local: index.html?hoy=2026-12-05
+  var simu = null;
+  try{ var local = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
+       var q = local && new URLSearchParams(location.search).get("hoy"), m = q && q.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+       if(m) simu = new Date(+m[1], +m[2]-1, +m[3], 12).getTime(); }catch(e){}
+  var t0 = Date.now();
+  function ahora(){ return simu===null ? new Date() : new Date(simu + (Date.now()-t0)); }
+  function diaActual(){
+    var h = ahora(), y = h.getFullYear(), mo = h.getMonth(), d = h.getDate();
+    if(y < ANIO || (y===ANIO && mo < MES)) return 0;
+    if(y > ANIO || (y===ANIO && mo > MES)) return TOTAL;
+    return Math.min(TOTAL, d);
+  }
+  function esHoy(){ var h = ahora(); return h.getFullYear()===ANIO && h.getMonth()===MES && h.getDate()<=TOTAL; }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var grilla = $("grilla"), estado = $("estado"), velo = $("velo"), aviso = $("aviso");
+  var actual = -1, abiertoDia = 0, avisoT;
+  function pad(n){ return (n<10?"0":"")+n; }
+  function foto(n){ return "fotos/dia-"+pad(n)+".jpg"; }
+  function frase(n){ return FRASES[n-1] || ""; }
+
+  function mostrarAviso(t){ aviso.textContent = t; aviso.classList.add("on"); clearTimeout(avisoT); avisoT = setTimeout(function(){ aviso.classList.remove("on"); }, 2800); }
+
+  /* ---------- Cuenta regresiva y estado ---------- */
+  function objetivo(){
+    var h = ahora();
+    if(actual === 0) return new Date(ANIO, MES, 1, 0, 0, 0);
+    return new Date(h.getFullYear(), h.getMonth(), h.getDate()+1, 0, 0, 0);
+  }
+  function relojHTML(ms){
+    var s = Math.max(0, Math.floor(ms/1000)), d = Math.floor(s/86400), h = Math.floor(s%86400/3600), mi = Math.floor(s%3600/60), se = s%60, o = "";
+    if(d>0) o += "<div><b>"+d+"</b><small>d\u00edas</small></div>";
+    return o + "<div><b>"+pad(h)+"</b><small>horas</small></div><div><b>"+pad(mi)+"</b><small>min</small></div><div><b>"+pad(se)+"</b><small>seg</small></div>";
+  }
+  function pintarEstado(){
+    var pct = Math.round(actual/TOTAL*100), html;
+    if(actual === 0){
+      html = '<div class="lema">La primera sorpresa se abre en</div><div class="reloj" id="reloj"></div><div class="nota">1 de diciembre, a las 00:00 \ud83d\udc9c</div>';
+    } else if(actual < TOTAL){
+      html = '<div class="lema">Hoy florece el d\u00eda '+actual+' \u00b7 pr\u00f3xima flor en</div><div class="reloj" id="reloj"></div><div class="barra"><span style="width:'+pct+'%"></span></div>';
+    } else {
+      html = '<div class="lema">Las 24 flores ya est\u00e1n abiertas</div><div class="nota">Pod\u00e9s volver a cualquiera cuando quieras \ud83d\udc9c</div><div class="barra"><span style="width:100%"></span></div>';
+    }
+    estado.innerHTML = html;
+    tic();
+  }
+  function tic(){ var r = $("reloj"); if(r) r.innerHTML = relojHTML(objetivo() - ahora()); }
+
+  /* ---------- Puertas ---------- */
+  function dibujar(){
+    var nuevo = diaActual(); if(nuevo === actual) return;
+    var cambio = actual !== -1; actual = nuevo;
+    pintarEstado(); grilla.innerHTML = "";
+    for(var n=1; n<=TOTAL; n++){
+      var b = document.createElement("button"), ab = n <= actual;
+      b.type = "button"; b.dataset.n = n; b.style.setProperty("--i", n);
+      b.className = "puerta " + (ab ? "abierta" : "cerrada") + (ab && n===actual && esHoy() ? " hoy" : "");
+      b.setAttribute("aria-label", "D\u00eda "+n+(ab ? "" : ", todav\u00eda bloqueado"));
+      if(ab){
+        var im = document.createElement("img"); im.src = foto(n); im.alt = ""; im.loading = "lazy"; b.appendChild(im);
+        if(n===actual && esHoy()){ var c = document.createElement("span"); c.className = "cinta"; c.textContent = "HOY"; b.appendChild(c); }
+      } else {
+        b.insertAdjacentHTML("beforeend", '<svg class="bud" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#flor"/></svg>');
+        var l = document.createElement("span"); l.className = "cand"; l.textContent = "\ud83d\udd12"; b.appendChild(l);
+      }
+      var s = document.createElement("span"); s.className = "n"; s.textContent = n; b.appendChild(s);
+      grilla.appendChild(b);
+    }
+    if(cambio) lluvia(window.innerWidth/2, 160, 70);
+  }
+
+  grilla.addEventListener("click", function(e){
+    var b = e.target.closest(".puerta"); if(!b) return;
+    var n = +b.dataset.n;
+    if(n > actual){
+      b.classList.remove("sacude"); void b.offsetWidth; b.classList.add("sacude");
+      mostrarAviso("Todav\u00eda no, mi vidita \ud83d\udc9c Esta flor se abre el "+n+" de diciembre.");
+      return;
+    }
+    var r = b.getBoundingClientRect(); lluvia(r.left+r.width/2, r.top+r.height/2, 40);
+    abrir(n);
+  });
+
+  function abrir(n){
+    abiertoDia = n;
+    $("fondo").src = foto(n); $("foto").src = foto(n);
+    $("etq").textContent = "D\u00eda "+n+" \u00b7 "+n+" de diciembre";
+    $("frase").textContent = frase(n);
+    $("ant").disabled = n <= 1; $("sig").disabled = n >= actual;
+    velo.classList.add("on");
+    lluvia(window.innerWidth/2, window.innerHeight*0.4, 60);
+  }
+  function cerrar(){ velo.classList.remove("on"); }
+  $("cerrar").onclick = cerrar;
+  velo.addEventListener("click", function(e){ if(e.target === velo) cerrar(); });
+  $("ant").onclick = function(){ if(abiertoDia > 1) abrir(abiertoDia-1); };
+  $("sig").onclick = function(){ if(abiertoDia < actual) abrir(abiertoDia+1); };
+  document.addEventListener("keydown", function(e){
+    if(!velo.classList.contains("on")) return;
+    if(e.key === "Escape") cerrar();
+    if(e.key === "ArrowLeft") $("ant").click();
+    if(e.key === "ArrowRight") $("sig").click();
+  });
+  var x0 = null;
+  velo.addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  velo.addEventListener("touchend", function(e){
+    if(x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if(dx > 60) $("ant").click(); else if(dx < -60) $("sig").click();
+  }, {passive:true});
+
+  setInterval(function(){ tic(); dibujar(); }, 1000);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden){ tic(); dibujar(); } });
+  dibujar();
+
+  /* ---------- Cielo: estrellas, p\u00e9talos y corazones ---------- */
+  var cv = $("cielo"), cx = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+  var calma = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var estrellas = [], ps = [], colores = ["#ffc6f0","#e2b5ff","#ffe7b0","#ff9fe0","#c58bff"];
+  function medir(){
+    W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+    estrellas = []; for(var i=0; i<Math.round(W*H/9000); i++) estrellas.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.4+.3, f:Math.random()*6, v:.01+Math.random()*.03});
+  }
+  addEventListener("resize", medir); medir();
+  function petalo(arriba){
+    return {k:Math.random()<.22?"c":"p", x:Math.random()*W, y:arriba?-20:Math.random()*H, s:5+Math.random()*8, vy:.4+Math.random()*.8,
+      t:Math.random()*6, r:Math.random()*6, vr:(Math.random()-.5)*.04, a:.35+Math.random()*.5, c:colores[Math.floor(Math.random()*colores.length)], vx:0, g:0};
+  }
+  function lluvia(x, y, n){ // explosi\u00f3n de p\u00e9talos y corazones
+    if(calma) return;
+    for(var i=0; i<n; i++){
+      var an = Math.random()*6.283, v = 2+Math.random()*7;
+      ps.push({k:Math.random()<.3?"c":"p", x:x, y:y, s:6+Math.random()*9, vx:Math.cos(an)*v, vy:Math.sin(an)*v-3, g:.12,
+        t:Math.random()*6, r:Math.random()*6, vr:(Math.random()-.5)*.2, a:1, c:colores[Math.floor(Math.random()*colores.length)], vida:1, burst:true});
+    }
+  }
+  function dibujarForma(p){
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.globalAlpha = Math.max(0, p.a); cx.fillStyle = p.c;
+    if(p.k === "c"){ var s = p.s; cx.beginPath(); cx.moveTo(0, s*.6); cx.bezierCurveTo(-s*1.2, -s*.2, -s*.5, -s*1.1, 0, -s*.35); cx.bezierCurveTo(s*.5, -s*1.1, s*1.2, -s*.2, 0, s*.6); cx.fill(); }
+    else { cx.beginPath(); cx.ellipse(0, 0, p.s, p.s*.55, 0, 0, 6.283); cx.fill(); }
+    cx.restore();
+  }
+  if(!calma){
+    for(var i=0; i<34; i++) ps.push(petalo(false));
+    (function loop(){
+      cx.clearRect(0, 0, W, H);
+      estrellas.forEach(function(s){ s.f += s.v; cx.globalAlpha = .25 + .55*Math.abs(Math.sin(s.f)); cx.fillStyle = "#fff4d6"; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.283); cx.fill(); });
+      for(var i=ps.length-1; i>=0; i--){
+        var p = ps[i];
+        if(p.burst){ p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= .985; p.r += p.vr; p.a -= .012; if(p.a <= 0 || p.y > H+30){ ps.splice(i,1); continue; } }
+        else { p.y += p.vy; p.t += .012; p.x += Math.sin(p.t)*.7; p.r += p.vr; if(p.y > H+20) ps[i] = petalo(true); }
+        dibujarForma(p);
+      }
+      requestAnimationFrame(loop);
+    })();
+    setTimeout(function(){ lluvia(innerWidth/2, 120, 50); }, 500);
+  }
+})();
+</script>
