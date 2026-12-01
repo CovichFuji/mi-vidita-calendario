@@ -156,6 +156,9 @@
      background:linear-gradient(90deg,#fff3c4,#ffc6ee);color:#3a1380;padding:13px 22px;border-radius:99px;opacity:0;pointer-events:none;
      transition:.4s;max-width:90vw;text-align:center;font-style:italic;font-weight:700;box-shadow:0 10px 30px #0008}
   #aviso.on{opacity:1;transform:translate(-50%,0)}
+  .sonido{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:25;width:46px;height:46px;border-radius:50%;border:1px solid var(--linea);background:#2a1166d9;color:var(--oro);font-size:1.3rem;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 6px 20px #0006;line-height:1}
+  .sonido.off{opacity:.7}.sonido.off::after{content:"";position:absolute;left:11px;right:11px;top:50%;height:2px;border-radius:2px;background:var(--oro);transform:rotate(-40deg)}
+  .credito{margin-top:30px;font-size:.68rem;letter-spacing:.14em;font-style:normal;color:#4d2f93}
   footer{text-align:center;margin-top:46px;font-style:italic;color:#e6c8ff;opacity:.9}
   footer .adorno{margin-bottom:16px}
   @media (max-width:640px){header{padding-top:70px}.florG{width:78px;height:78px;top:-12px}.florG.izq{left:4%}.florG.der{right:4%}}
@@ -205,6 +208,7 @@
   <footer>
     <div class="adorno"><i></i><svg aria-hidden="true"><use href="#flor"/></svg><i></i></div>
     Veinticuatro d&#237;as, veinticuatro flores, una sola persona.
+    <div class="credito">Hecho por el padrino furro</div>
   </footer>
 </div>
 
@@ -219,6 +223,8 @@
     <div class="nav"><button id="ant">&#8592; Anterior</button><button id="sig">Siguiente &#8594;</button></div>
   </div>
 </div>
+<audio id="musica" src="musica.mp3?v=1" loop preload="none"></audio>
+<button type="button" class="sonido" id="sonido" aria-label="Silenciar o activar la m&#250;sica" title="Silenciar m&#250;sica">&#9834;</button>
 <div id="aviso" role="status"></div>
 
 <script>
@@ -328,11 +334,11 @@
     var b = e.target.closest(".puerta"); if(!b) return;
     var n = +b.dataset.n;
     if(n > actual){
-      b.classList.remove("sacude"); void b.offsetWidth; b.classList.add("sacude");
+      sfx("no"); b.classList.remove("sacude"); void b.offsetWidth; b.classList.add("sacude");
       mostrarAviso("Todav\u00eda no, mi vidita \ud83d\udc9c Esta flor se abre el "+n+" de diciembre.");
       return;
     }
-    var r = b.getBoundingClientRect(); lluvia(r.left+r.width/2, r.top+r.height/2, 40);
+    sfx("abrir"); var r = b.getBoundingClientRect(); lluvia(r.left+r.width/2, r.top+r.height/2, 40);
     abrir(n);
   });
 
@@ -345,11 +351,11 @@
     velo.classList.add("on");
     lluvia(window.innerWidth/2, window.innerHeight*0.4, 60);
   }
-  function cerrar(){ velo.classList.remove("on"); }
+  function cerrar(){ if(velo.classList.contains("on")) sfx("cerrar"); velo.classList.remove("on"); }
   $("cerrar").onclick = cerrar;
   velo.addEventListener("click", function(e){ if(e.target === velo) cerrar(); });
-  $("ant").onclick = function(){ if(abiertoDia > 1) abrir(abiertoDia-1); };
-  $("sig").onclick = function(){ if(abiertoDia < actual) abrir(abiertoDia+1); };
+  $("ant").onclick = function(){ if(abiertoDia > 1) sfx("pasar"); if(abiertoDia > 1) abrir(abiertoDia-1); };
+  $("sig").onclick = function(){ if(abiertoDia < actual) sfx("pasar"); if(abiertoDia < actual) abrir(abiertoDia+1); };
   document.addEventListener("keydown", function(e){
     if(!velo.classList.contains("on")) return;
     if(e.key === "Escape") cerrar();
@@ -366,6 +372,72 @@
   setInterval(function(){ tic(); dibujar(); }, 1000);
   document.addEventListener("visibilitychange", function(){ if(!document.hidden){ tic(); dibujar(); } });
   dibujar();
+
+  /* ---------- Sonido: musica de fondo y efectos suaves ---------- */
+  var musica = $("musica"), btnSon = $("sonido"), sonidoOn = true, ctx = null, master = null, empezo = false;
+  try{ if(localStorage.getItem("vidita-sonido") === "0") sonidoOn = false; }catch(e){}
+  function audioCtx(){
+    if(ctx) return ctx;
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return null;
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = .9;
+      var dly = ctx.createDelay(1), fb = ctx.createGain(), lp = ctx.createBiquadFilter();
+      dly.delayTime.value = .23; fb.gain.value = .32; lp.type = "lowpass"; lp.frequency.value = 2400;
+      master.connect(ctx.destination); master.connect(dly); dly.connect(lp); lp.connect(fb); fb.connect(dly); lp.connect(ctx.destination);
+    }catch(e){ ctx = null; }
+    return ctx;
+  }
+  function nota(f, t, dur, vol, hasta){ // campanita suave: seno + armonico
+    [[f, 1], [f*2.01, .22]].forEach(function(p){
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(p[0], t);
+      if(hasta) o.frequency.exponentialRampToValueAtTime(hasta*p[1]/p[1], t + dur);
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol*p[1], t + .012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .05);
+    });
+  }
+  function sfx(tipo){
+    if(!sonidoOn || !audioCtx()) return;
+    try{
+      if(ctx.state === "suspended") ctx.resume();
+      var t = ctx.currentTime + .01;
+      if(tipo === "abrir"){ [659.25, 830.61, 987.77, 1318.5].forEach(function(f, i){ nota(f, t + i*.09, 1.6, .05); }); }
+      else if(tipo === "no"){ nota(220, t, .38, .06, 150); }
+      else if(tipo === "pasar"){ nota(1174.7, t, .5, .04); nota(1568, t + .07, .6, .03); }
+      else if(tipo === "cerrar"){ nota(783.99, t, .6, .04); nota(587.33, t + .1, .9, .04); }
+      else if(tipo === "musica"){ nota(880, t, .5, .04); }
+    }catch(e){}
+  }
+  function fade(a, hasta, ms){
+    clearInterval(a._f);
+    var paso = (hasta - a.volume) / (ms/50);
+    a._f = setInterval(function(){
+      var v = a.volume + paso;
+      if((paso > 0 && v >= hasta) || (paso <= 0 && v <= hasta)){ v = hasta; clearInterval(a._f); if(hasta === 0) a.pause(); }
+      a.volume = Math.max(0, Math.min(1, v));
+    }, 50);
+  }
+  function sonarMusica(){
+    if(!sonidoOn) return;
+    musica.volume = 0;
+    var p = musica.play(); if(p && p.catch) p.catch(function(){ empezo = false; });
+    fade(musica, .32, 3000);
+  }
+  function pintarBtn(){ btnSon.classList.toggle("off", !sonidoOn); btnSon.setAttribute("aria-pressed", String(sonidoOn)); btnSon.title = sonidoOn ? "Silenciar m\u00fasica" : "Activar m\u00fasica"; }
+  function primerToque(e){
+    if(empezo) return;
+    if(e && e.target && e.target.closest && e.target.closest("#sonido")) return;
+    empezo = true; document.removeEventListener("pointerdown", primerToque); document.removeEventListener("keydown", primerToque);
+    audioCtx(); sonarMusica();
+  }
+  document.addEventListener("pointerdown", primerToque); document.addEventListener("keydown", primerToque);
+  btnSon.onclick = function(){
+    sonidoOn = !sonidoOn;
+    try{ localStorage.setItem("vidita-sonido", sonidoOn ? "1" : "0"); }catch(x){}
+    pintarBtn();
+    if(sonidoOn){ empezo = true; audioCtx(); sonarMusica(); sfx("musica"); } else { fade(musica, 0, 400); }
+  };
+  pintarBtn();
 
   /* ---------- Cielo: estrellas, p\u00e9talos y corazones ---------- */
   var cv = $("cielo"), cx = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
