@@ -271,7 +271,7 @@
   var grilla = $("grilla"), estado = $("estado"), velo = $("velo"), aviso = $("aviso");
   var actual = -1, abiertoDia = 0, avisoT;
   function pad(n){ return (n<10?"0":"")+n; }
-  function foto(n){ return "fotos/dia-"+pad(n)+".jpg"; }
+  function foto(n){ return "fotos/dia-"+pad(n)+".jpg?v=4"; }
   function frase(n){ return FRASES[n-1] || ""; }
 
   function mostrarAviso(t){ aviso.textContent = t; aviso.classList.add("on"); clearTimeout(avisoT); avisoT = setTimeout(function(){ aviso.classList.remove("on"); }, 2800); }
