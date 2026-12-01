@@ -137,7 +137,7 @@
   .arco .fondo{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(22px) brightness(.65)}
   .arco .foto{position:relative;width:100%;height:100%;object-fit:contain}
   .etq{margin-top:22px;font-family:var(--caps);font-size:.76rem;letter-spacing:.34em;text-transform:uppercase;color:var(--oro)}
-  .frase{margin:10px auto 0;max-width:30ch;font-family:var(--serif);font-style:italic;font-weight:600;line-height:1.3;
+  .frase{margin:22px auto 0;max-width:30ch;font-family:var(--serif);font-style:italic;font-weight:600;line-height:1.3;
      font-size:clamp(1.55rem,6.2vw,2.15rem);
      background:linear-gradient(100deg,#fff2c0,#ffb3e8 40%,#d3a8ff 70%,#ffe6a8);background-size:220% 100%;
      -webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 7s ease-in-out infinite;
@@ -214,7 +214,6 @@
     <svg class="esquina c" aria-hidden="true"><use href="#flor"/></svg><svg class="esquina d" aria-hidden="true"><use href="#flor"/></svg>
     <button class="cerrar" id="cerrar" aria-label="Cerrar">&#10005;</button>
     <div class="arco"><img class="fondo" id="fondo" alt=""><img class="foto" id="foto" alt="Foto del d&#237;a"></div>
-    <div class="etq" id="etq"></div>
     <p class="frase" id="frase"></p>
     <div class="nav"><button id="ant">&#8592; Anterior</button><button id="sig">Siguiente &#8594;</button></div>
   </div>
@@ -226,29 +225,29 @@
   // Una frase por d\u00eda (d\u00eda 1 = 1 de diciembre de 2026). Reemplazar cada texto por la frase real.
   var FRASES = [
     "Gracias por contar conmigo y confiar hasta en tu peor momento",
-    "Por muchos mas recitales juntos hermosa, que los umhaces \u00fanicos e inolvidables",
-    "Es hermoso saber que todos los que te conocen/ conocieron saben lo feliz que me haces",
-    "Es hermoso compartir dias de quinta juntos :)",
+    "Por muchos m\u00e1s recitales juntos, hermosa, que los hac\u00e9s \u00fanicos e inolvidables",
+    "Es hermoso saber que todos los que te conocen y conocieron saben lo feliz que me hac\u00e9s",
+    "Es hermoso compartir d\u00edas de quinta juntos :)",
     "Por m\u00e1s saliditas juntos\ud83d\ude01",
     "Por m\u00e1s cumples juntos, gracias por tenerme presente siempre en los momentos especiales de tus amistades y seres queridos :)",
     "",
-    "Por mas matcheos de casacas juntos\ud83d\ude01",
+    "Por m\u00e1s matcheos de casacas juntos\ud83d\ude01",
     "Gracias por iluminar toda mi vida :)",
     "En esta foto se refleja toda la paz y tranquilidad que me das",
     "Sigamos matcheando cosas juntos :)",
-    "Nuestro primer cumple juntos como novios, se la poca expectativa y ansias por tu cumple pero espero que haya sido lo mas hermoso posible y q la hayas pasado muy lindo que te lo recontra merecias :)",
-    "Nuestro primer mundial juntoss, segu\u00ed acompa\u00f1ando en todas mis locuras ( sobretodo futboleras jajaja)",
-    "Nuestra primera escapada de juntitos, y fue mas que suficiente como para saber la buena convivencia que tenemos y que somos el mejor equipo juntoss",
-    "Estoy mas que orgulloso de todos tus logros y te admiro muchisimo",
-    "Gracias por cada abrazo, detalle y muestra de cari\u00f1o, mi nene interior super feliz de eso :)",
-    "Sos un ejemplazo de lo q es ser un mujeron con todas las letras",
-    "Tus abuelitos desde arriba estan muy orgullosos de todo lo que haces por todos a pesar de todo lo malo que atravesas, te amo",
-    "Nuestro primer halloween juntos de muchos preciosa, y fue hermosisimo",
+    "Nuestro primer cumple juntos como novios. S\u00e9 la poca expectativa y ansias que ten\u00edas por tu cumple, pero espero que haya sido lo m\u00e1s hermoso posible y que la hayas pasado muy lindo, que te lo recontra merec\u00edas :)",
+    "Nuestro primer mundial juntos. Segu\u00ed acompa\u00f1\u00e1ndome en todas mis locuras (sobre todo futboleras, jajaja)",
+    "Nuestra primera escapada de juntitos, y fue m\u00e1s que suficiente como para saber la buena convivencia que tenemos y que somos el mejor equipo juntos",
+    "Estoy m\u00e1s que orgulloso de todos tus logros y te admiro much\u00edsimo",
+    "Gracias por cada abrazo, detalle y muestra de cari\u00f1o, mi nene interior s\u00faper feliz de eso :)",
+    "Sos un ejemplazo de lo que es ser una mujerona con todas las letras",
+    "Tus abuelitos desde arriba est\u00e1n muy orgullosos de todo lo que hac\u00e9s por todos, a pesar de todo lo malo que atraves\u00e1s. Te amo",
+    "Nuestro primer Halloween juntos de muchos, preciosa, y fue hermos\u00edsimo",
     "Gracias por mimarme y cuidarme siempre :)",
-    "Una de las primeras fotos con tu celu nuevo, una de las tantas cosas que conseguiste con tu trabajo y esfuerzo, super contento por vosss",
-    "Por mas gym juntitos que fue una experiencia mas que hermosa y que fortalece el buen equipo que somosss",
-    "Nunca dejes de sscarme una sonrisa porfii, gracias por tantoo",
-    "No tiene ning\u00fan tipo de dimensi\u00f3n lo feliz que me haces"
+    "Una de las primeras fotos con tu celu nuevo, una de las tantas cosas que conseguiste con tu trabajo y esfuerzo. S\u00faper contento por vos",
+    "Por m\u00e1s gym juntitos, que fue una experiencia m\u00e1s que hermosa y que fortalece el buen equipo que somos",
+    "Nunca dejes de sacarme una sonrisa, porfi. Gracias por tanto",
+    "No tiene ning\u00fan tipo de dimensi\u00f3n lo feliz que me hac\u00e9s"
   ];
   var TOTAL = 24, ANIO = 2026, MES = 11; // diciembre
 
@@ -339,7 +338,6 @@
   function abrir(n){
     abiertoDia = n;
     $("fondo").src = foto(n); $("foto").src = foto(n);
-    $("etq").textContent = "D\u00eda "+n+" \u00b7 "+n+" de diciembre";
     $("frase").textContent = frase(n);
     $("ant").disabled = n <= 1; $("sig").disabled = n >= actual;
     velo.classList.add("on");
