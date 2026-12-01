@@ -137,7 +137,7 @@
   .arco .fondo{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(22px) brightness(.65)}
   .arco .foto{position:relative;width:100%;height:100%;object-fit:contain}
   .etq{margin-top:22px;font-family:var(--caps);font-size:.76rem;letter-spacing:.34em;text-transform:uppercase;color:var(--oro)}
-  .frase{margin:22px auto 0;max-width:30ch;font-family:var(--serif);font-style:italic;font-weight:600;line-height:1.3;
+  .frase{margin:10px auto 0;max-width:30ch;font-family:var(--serif);font-style:italic;font-weight:600;line-height:1.3;
      font-size:clamp(1.55rem,6.2vw,2.15rem);
      background:linear-gradient(100deg,#fff2c0,#ffb3e8 40%,#d3a8ff 70%,#ffe6a8);background-size:220% 100%;
      -webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 7s ease-in-out infinite;
@@ -214,6 +214,7 @@
     <svg class="esquina c" aria-hidden="true"><use href="#flor"/></svg><svg class="esquina d" aria-hidden="true"><use href="#flor"/></svg>
     <button class="cerrar" id="cerrar" aria-label="Cerrar">&#10005;</button>
     <div class="arco"><img class="fondo" id="fondo" alt=""><img class="foto" id="foto" alt="Foto del d&#237;a"></div>
+    <div class="etq" id="etq"></div>
     <p class="frase" id="frase"></p>
     <div class="nav"><button id="ant">&#8592; Anterior</button><button id="sig">Siguiente &#8594;</button></div>
   </div>
@@ -338,6 +339,7 @@
   function abrir(n){
     abiertoDia = n;
     $("fondo").src = foto(n); $("foto").src = foto(n);
+    $("etq").textContent = "D\u00eda "+n;
     $("frase").textContent = frase(n);
     $("ant").disabled = n <= 1; $("sig").disabled = n >= actual;
     velo.classList.add("on");
