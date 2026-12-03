@@ -84,9 +84,9 @@
   .zona{position:relative}
   .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:22px 16px;margin-top:40px}
   /* perrito salchicha a los lados: a la izquierda como en la foto, a la derecha invertido */
-  .perro{position:absolute;z-index:0;display:none;width:150px;pointer-events:none;user-select:none;
+  .perro{position:absolute;z-index:0;display:none;width:240px;pointer-events:none;user-select:none;
      filter:drop-shadow(0 0 9px #c07dffb0) drop-shadow(0 4px 8px #0008);animation:flota 5.5s ease-in-out infinite}
-  .perro.l{left:-175px}.perro.r{right:-175px;scale:-1 1}
+  .perro.l{left:-260px}.perro.r{right:-260px;scale:-1 1}
   .perro:nth-of-type(2n){animation-duration:6.4s;animation-delay:-2s}.perro:nth-of-type(3n){animation-duration:4.8s;animation-delay:-3.5s}
   @keyframes flota{50%{translate:0 -6px}}
   @media (min-width:1320px){.perro{display:block}}
@@ -173,7 +173,7 @@
   @media (max-width:700px){
     .zona{width:min(100%,440px);margin:40px auto 0}
     .grilla{width:66%;margin:0 auto;grid-template-columns:repeat(2,1fr);gap:18px 12px}
-    .perro{display:block;width:19%}.perro.l{left:-3%}.perro.r{right:-3%}
+    .perro{display:block;width:45%}.perro.l{left:-25%}.perro.r{right:-25%}
   }
   @media (max-width:520px){.puerta .n{font-size:2.2rem}}
 
@@ -223,14 +223,14 @@
   </header>
 
   <div class="zona">
-    <img class="perro l" src="fotos/perro.png?v=1" alt="" aria-hidden="true" style="top:3%">
-    <img class="perro l" src="fotos/perro.png?v=1" alt="" aria-hidden="true" style="top:27%">
-    <img class="perro l" src="fotos/perro.png?v=1" alt="" aria-hidden="true" style="top:52%">
-    <img class="perro l" src="fotos/perro.png?v=1" alt="" aria-hidden="true" style="top:77%">
-    <img class="perro r" src="fotos/perro.png?v=1" alt="" aria-hidden="true" style="top:14%">
-    <img class="perro r" src="fotos/perro.png?v=1" alt="" aria-hidden="true" style="top:39%">
-    <img class="perro r" src="fotos/perro.png?v=1" alt="" aria-hidden="true" style="top:64%">
-    <img class="perro r" src="fotos/perro.png?v=1" alt="" aria-hidden="true" style="top:88%">
+    <img class="perro l" src="fotos/perro.png?v=2" alt="" aria-hidden="true" style="top:2%">
+    <img class="perro l" src="fotos/perro.png?v=2" alt="" aria-hidden="true" style="top:26%">
+    <img class="perro l" src="fotos/perro.png?v=2" alt="" aria-hidden="true" style="top:51%">
+    <img class="perro l" src="fotos/perro.png?v=2" alt="" aria-hidden="true" style="top:76%">
+    <img class="perro r" src="fotos/perro.png?v=2" alt="" aria-hidden="true" style="top:13%">
+    <img class="perro r" src="fotos/perro.png?v=2" alt="" aria-hidden="true" style="top:38%">
+    <img class="perro r" src="fotos/perro.png?v=2" alt="" aria-hidden="true" style="top:63%">
+    <img class="perro r" src="fotos/perro.png?v=2" alt="" aria-hidden="true" style="top:87%">
     <section class="grilla" id="grilla" aria-label="Los 24 d&#237;as del calendario"></section>
   </div>
 
