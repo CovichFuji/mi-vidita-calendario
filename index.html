@@ -81,7 +81,15 @@
      box-shadow:0 0 14px var(--petalo);transition:width 1.2s}
 
   /* ---------- Puertas ---------- */
+  .zona{position:relative}
   .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:22px 16px;margin-top:40px}
+  /* perrito salchicha a los lados: a la izquierda como en la foto, a la derecha invertido */
+  .perro{position:absolute;z-index:0;display:none;width:150px;pointer-events:none;user-select:none;
+     filter:drop-shadow(0 0 9px #c07dffb0) drop-shadow(0 4px 8px #0008);animation:flota 5.5s ease-in-out infinite}
+  .perro.l{left:-175px}.perro.r{right:-175px;scale:-1 1}
+  .perro:nth-of-type(2n){animation-duration:6.4s;animation-delay:-2s}.perro:nth-of-type(3n){animation-duration:4.8s;animation-delay:-3.5s}
+  @keyframes flota{50%{translate:0 -6px}}
+  @media (min-width:1320px){.perro{display:block}}
   .puerta{
     position:relative;aspect-ratio:3/4.15;padding:0;font:inherit;color:inherit;cursor:pointer;overflow:hidden;
     border-radius:999px 999px 16px 16px;border:2px solid var(--linea);
@@ -162,7 +170,18 @@
   footer{text-align:center;margin-top:46px;font-style:italic;color:#e6c8ff;opacity:.9}
   footer .adorno{margin-bottom:16px}
   @media (max-width:640px){header{padding-top:70px}.florG{width:78px;height:78px;top:-12px}.florG.izq{left:4%}.florG.der{right:4%}}
-  @media (max-width:520px){.grilla{gap:18px 12px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.puerta .n{font-size:2.2rem}}
+  @media (max-width:700px){
+    .zona{width:min(100%,440px);margin:40px auto 0}
+    .grilla{width:66%;margin:0 auto;grid-template-columns:repeat(2,1fr);gap:18px 12px}
+    .perro{display:block;width:19%}.perro.l{left:-3%}.perro.r{right:-3%}
+  }
+  @media (max-width:520px){.puerta .n{font-size:2.2rem}}
+
+  /* ---------- Foto final rodeada de flores ---------- */
+  .marco{position:relative;width:min(300px,74vw);aspect-ratio:3/4;margin:52px auto 8px}
+  .marco .retrato{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:999px 999px 22px 22px;
+     border:3px solid var(--oro);box-shadow:0 0 0 6px #ffe3a322,0 0 50px #ff9fe066,0 16px 40px #0008}
+  .marco .fl{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 0 8px #ff8bdc88);animation:gira 60s linear infinite}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -203,11 +222,22 @@
     <div class="estado" id="estado" aria-live="polite"></div>
   </header>
 
-  <section class="grilla" id="grilla" aria-label="Los 24 d&#237;as del calendario"></section>
+  <div class="zona">
+    <img class="perro l" src="fotos/perro.png?v=1" alt="" aria-hidden="true" style="top:3%">
+    <img class="perro l" src="fotos/perro.png?v=1" alt="" aria-hidden="true" style="top:27%">
+    <img class="perro l" src="fotos/perro.png?v=1" alt="" aria-hidden="true" style="top:52%">
+    <img class="perro l" src="fotos/perro.png?v=1" alt="" aria-hidden="true" style="top:77%">
+    <img class="perro r" src="fotos/perro.png?v=1" alt="" aria-hidden="true" style="top:14%">
+    <img class="perro r" src="fotos/perro.png?v=1" alt="" aria-hidden="true" style="top:39%">
+    <img class="perro r" src="fotos/perro.png?v=1" alt="" aria-hidden="true" style="top:64%">
+    <img class="perro r" src="fotos/perro.png?v=1" alt="" aria-hidden="true" style="top:88%">
+    <section class="grilla" id="grilla" aria-label="Los 24 d&#237;as del calendario"></section>
+  </div>
 
   <footer>
     <div class="adorno"><i></i><svg aria-hidden="true"><use href="#flor"/></svg><i></i></div>
     Veinticuatro d&#237;as, veinticuatro flores, una sola persona.
+    <div class="marco" id="marco"><img class="retrato" src="fotos/perro-final.jpg?v=1" alt="" loading="lazy"></div>
     <div class="credito">Hecho por el padrino furro</div>
   </footer>
 </div>
@@ -223,7 +253,7 @@
     <div class="nav"><button id="ant">&#8592; Anterior</button><button id="sig">Siguiente &#8594;</button></div>
   </div>
 </div>
-<audio id="musica" src="musica.mp3?v=1" loop preload="none"></audio>
+<audio id="musica" src="musica.mp3?v=1" loop preload="auto"></audio>
 <button type="button" class="sonido" id="sonido" aria-label="Silenciar o activar la m&#250;sica" title="Silenciar m&#250;sica">&#9834;</button>
 <div id="aviso" role="status"></div>
 
@@ -419,18 +449,33 @@
   }
   function sonarMusica(){
     if(!sonidoOn) return;
-    musica.volume = 0;
-    var p = musica.play(); if(p && p.catch) p.catch(function(){ empezo = false; });
-    fade(musica, .32, 3000);
+    musica.muted = false; musica.volume = 0;
+    var p = musica.play();
+    if(p && p.then) p.then(function(){ fade(musica, .32, 1200); }).catch(function(){ empezo = false; });
+    else fade(musica, .32, 1200);
   }
   function pintarBtn(){ btnSon.classList.toggle("off", !sonidoOn); btnSon.setAttribute("aria-pressed", String(sonidoOn)); btnSon.title = sonidoOn ? "Silenciar m\u00fasica" : "Activar m\u00fasica"; }
+  var EVT = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+  function quitarEscuchas(){ EVT.forEach(function(ev){ document.removeEventListener(ev, primerToque, true); }); }
   function primerToque(e){
-    if(empezo) return;
+    if(empezo || !sonidoOn) return;
     if(e && e.target && e.target.closest && e.target.closest("#sonido")) return;
-    empezo = true; document.removeEventListener("pointerdown", primerToque); document.removeEventListener("keydown", primerToque);
-    audioCtx(); sonarMusica();
+    audioCtx();
+    musica.muted = false; musica.volume = 0;
+    var p = musica.play();
+    if(p && p.then) p.then(function(){ if(empezo) return; empezo = true; quitarEscuchas(); fade(musica, .32, 1200); })
+      .catch(function(){ musica.muted = true; var q = musica.play(); if(q && q.catch) q.catch(function(){}); });
   }
-  document.addEventListener("pointerdown", primerToque); document.addEventListener("keydown", primerToque);
+  EVT.forEach(function(ev){ document.addEventListener(ev, primerToque, true); });
+  // Arranca nada mas cargar la pagina: con sonido si el navegador lo deja; si no, en silencio
+  // (asi el archivo ya esta cargado) y se le sube el volumen en el primer toque.
+  function arrancar(){
+    if(!sonidoOn) return;
+    musica.muted = false; musica.volume = 0;
+    var p = musica.play();
+    if(p && p.then) p.then(function(){ empezo = true; quitarEscuchas(); fade(musica, .32, 1200); })
+      .catch(function(){ musica.muted = true; var q = musica.play(); if(q && q.catch) q.catch(function(){}); });
+  }
   btnSon.onclick = function(){
     sonidoOn = !sonidoOn;
     try{ localStorage.setItem("vidita-sonido", sonidoOn ? "1" : "0"); }catch(x){}
@@ -438,6 +483,23 @@
     if(sonidoOn){ empezo = true; audioCtx(); sonarMusica(); sfx("musica"); } else { fade(musica, 0, 400); }
   };
   pintarBtn();
+  arrancar();
+
+  /* ---------- Corona de flores alrededor de la foto final ---------- */
+  (function(){
+    var m = $("marco"); if(!m) return;
+    var N = 26, r = .5, arco = Math.PI*r, lado = 4/3 - r, total = arco + 2*lado + 1, h = "";
+    for(var i = 0; i < N; i++){
+      var s = (i + .5)/N*total, x, y;
+      if(s < arco){ var a = Math.PI - s/r; x = .5 + r*Math.cos(a); y = r - r*Math.sin(a); }
+      else if(s < arco + lado){ x = 1; y = r + (s - arco); }
+      else if(s < arco + lado + 1){ x = 1 - (s - arco - lado); y = 4/3; }
+      else { x = 0; y = 4/3 - (s - arco - lado - 1); }
+      var cor = i % 4 === 3, sz = cor ? 26 : 38 + (i % 3)*10;
+      h += '<svg class="fl" aria-hidden="true" style="left:'+(x*100).toFixed(2)+'%;top:'+(y*75).toFixed(2)+'%;width:'+sz+'px;height:'+sz+'px;margin:'+(-sz/2)+'px 0 0 '+(-sz/2)+'px;animation-duration:'+(38 + (i % 5)*9)+'s;animation-delay:-'+(i*3)+'s'+(i % 2 ? ';animation-direction:reverse' : '')+'"><use href="#'+(cor ? "corazon" : "flor")+'"/></svg>';
+    }
+    m.insertAdjacentHTML("beforeend", h);
+  })();
 
   /* ---------- Cielo: estrellas, p\u00e9talos y corazones ---------- */
   var cv = $("cielo"), cx = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
